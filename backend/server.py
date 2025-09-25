@@ -249,9 +249,16 @@ class BitcoinPredictionService:
             df['price_volatility'] = df['Close'].rolling(window=24).std()
             
             # Time-based features
-            df['hour'] = pd.to_datetime(df['timestamp']).dt.hour
-            df['day_of_week'] = pd.to_datetime(df['timestamp']).dt.dayofweek
-            df['month'] = pd.to_datetime(df['timestamp']).dt.month
+            if 'timestamp' in df.columns:
+                df['timestamp'] = pd.to_datetime(df['timestamp'])
+                df['hour'] = df['timestamp'].dt.hour
+                df['day_of_week'] = df['timestamp'].dt.dayofweek
+                df['month'] = df['timestamp'].dt.month
+            else:
+                # Use index if timestamp column doesn't exist
+                df['hour'] = df.index.hour if hasattr(df.index, 'hour') else 12
+                df['day_of_week'] = df.index.dayofweek if hasattr(df.index, 'dayofweek') else 1
+                df['month'] = df.index.month if hasattr(df.index, 'month') else 9
             
             # Get AI insights for additional features
             llm = await self.get_llm_chat()
