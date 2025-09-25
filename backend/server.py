@@ -496,10 +496,12 @@ async def predict_bitcoin_price(request: PredictionRequest, background_tasks: Ba
         background_tasks.add_task(store_prediction, prediction_dict)
         
         # Broadcast to WebSocket clients
+        prediction_json = response.dict()
+        prediction_json['created_at'] = prediction_json['created_at'].isoformat() if isinstance(prediction_json.get('created_at'), datetime) else prediction_json.get('created_at')
         await manager.broadcast(json.dumps({
             "type": "prediction_update",
-            "data": response.dict()
-        }))
+            "data": prediction_json
+        }, default=str))
         
         return response
         
