@@ -1,0 +1,96 @@
+{
+  "total_tests": 8,
+  "passed_tests": 8,
+  "success_rate": 100.0,
+  "test_results": [
+    {
+      "test_name": "API Root Endpoint",
+      "success": true,
+      "details": "Status: 200, Keys present: True",
+      "response_data": {
+        "message": "Bitcoin Price Prediction API",
+        "version": "1.0.0"
+      },
+      "timestamp": "2025-09-25T11:00:46.257031+00:00"
+    },
+    {
+      "test_name": "Crypto Realtime API",
+      "success": true,
+      "details": "Status: 200, Items: 3, Structure valid: True",
+      "response_data": {
+        "data": [
+          {
+            "symbol": "BINANCECOIN",
+            "price": 983.57,
+            "change_24h": -3.7628197829045495,
+            "volume_24h": 2176991952.727194,
+            "market_cap": 136949616979.29486,
+            "timestamp": "2025-09-25T11:00:47.377867+00:00"
+          },
+          {
+            "symbol": "BITCOIN",
+            "price": 111666.0,
+            "change_24h": -1.1453162878505687,
+            "volume_24h": 50894392633.12398,
+            "market_cap": 2225289131196.245,
+            "timestamp": "2025-09-25T11:00:47.377895+00:00"
+          },
+          {
+            "symbol": "ETHEREUM",
+            "price": 4014.39,
+            "change_24h": -3.8846019864428705,
+            "volume_24h": 41301573419.42903,
+            "market_cap": 484658923981.81604,
+            "timestamp": "2025-09-25T11:00:47.377901+00:00"
+          }
+        ],
+        "timestamp": "2025-09-25T11:00:47.377922+00:00"
+      },
+      "timestamp": "2025-09-25T11:00:47.381261+00:00"
+    },
+    {
+      "test_name": "Crypto Realtime Custom Symbols",
+      "success": true,
+      "details": "Status: 200, Requested: 3, Received: 3",
+      "response_data": null,
+      "timestamp": "2025-09-25T11:00:48.447115+00:00"
+    },
+    {
+      "test_name": "BSE Realtime API",
+      "success": true,
+      "details": "Status: 200, Items: 3, Structure: True, Expected symbols: True",
+      "response_data": null,
+      "timestamp": "2025-09-25T11:00:49.488917+00:00"
+    },
+    {
+      "test_name": "Crypto Historical Data",
+      "success": true,
+      "details": "Status: 200, Candles: 155, Structure: True, Symbol: bitcoin",
+      "response_data": null,
+      "timestamp": "2025-09-25T11:00:50.652337+00:00"
+    },
+    {
+      "test_name": "Bitcoin Price Prediction",
+      "success": true,
+      "details": "Status: 200, Structure: True, Price: $111506.94, Model: ARIMA-Baseline",
+      "response_data": null,
+      "timestamp": "2025-09-25T11:01:04.413224+00:00"
+    },
+    {
+      "test_name": "Prediction Validation (Past Timestamp)",
+      "success": true,
+      "details": "Status: 400 (Expected 400 for past timestamp)",
+      "response_data": null,
+      "timestamp": "2025-09-25T11:01:05.468221+00:00"
+    },
+    {
+      "test_name": "Predictions History",
+      "success": true,
+      "details": "Status: 200, Is list: True, Count: 3",
+      "response_data": null,
+      "timestamp": "2025-09-25T11:01:06.512447+00:00"
+    }
+  ],
+  "summary": "Backend API testing completed",
+  "timestamp": "2025-09-25T11:01:07.513107+00:00"
+}
