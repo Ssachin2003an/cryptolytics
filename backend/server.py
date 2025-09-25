@@ -483,8 +483,10 @@ async def predict_bitcoin_price(request: PredictionRequest, background_tasks: Ba
             evaluation=prediction_result['evaluation']
         )
         
-        # Store prediction in database
-        background_tasks.add_task(store_prediction, response.dict())
+        # Store prediction in database (convert to dict properly)
+        prediction_dict = response.dict()
+        prediction_dict['created_at'] = datetime.now(timezone.utc)
+        background_tasks.add_task(store_prediction, prediction_dict)
         
         # Broadcast to WebSocket clients
         await manager.broadcast(json.dumps({
