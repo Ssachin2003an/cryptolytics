@@ -39,7 +39,7 @@ function App() {
   const [selectedCrypto, setSelectedCrypto] = useState('bitcoin');
 
   // WebSocket connection for real-time data
-  const { lastMessage, connectionStatus } = useWebSocket(WS_URL, {
+  const { lastMessage, connectionStatus, readyState } = useWebSocket(WS_URL, {
     shouldReconnect: () => true,
     reconnectAttempts: 10,
     reconnectInterval: 3000,
