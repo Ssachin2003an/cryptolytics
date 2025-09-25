@@ -407,7 +407,7 @@ function App() {
                         </Select>
                         
                         <div className="flex bg-slate-100 rounded-lg p-1">
-                          {['1D', '7D', '30D', '1Y'].map((range) => (
+                          {['1D', '7D', '30D', '1Y', '5Y'].map((range) => (
                             <Button
                               key={range}
                               variant={selectedTimeRange === range ? 'default' : 'ghost'}
