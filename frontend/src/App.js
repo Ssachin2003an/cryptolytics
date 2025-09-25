@@ -194,8 +194,8 @@ function App() {
             <div data-testid="live-clock" className="font-mono text-lg font-semibold text-slate-800 bg-slate-100 px-3 py-1 rounded-md">
               {formatTime(currentTime)}
             </div>
-            <Badge variant={connectionStatus === 'Open' ? 'default' : 'destructive'} data-testid="connection-status">
-              {connectionStatus === 'Open' ? 'Live' : 'Disconnected'}
+            <Badge variant={readyState === 1 ? 'default' : 'destructive'} data-testid="connection-status">
+              {readyState === 1 ? 'Live' : 'Disconnected'}
             </Badge>
           </div>
         </div>
