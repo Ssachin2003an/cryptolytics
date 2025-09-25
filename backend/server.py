@@ -505,8 +505,12 @@ async def predict_bitcoin_price(request: PredictionRequest, background_tasks: Ba
 async def store_prediction(prediction_data: dict):
     """Store prediction in database"""
     try:
+        # Convert datetime objects to ISO strings
+        if 'created_at' in prediction_data and isinstance(prediction_data['created_at'], datetime):
+            prediction_data['created_at'] = prediction_data['created_at'].isoformat()
+        
         await db.predictions.insert_one(prediction_data)
-        logger.info(f"Stored prediction: {prediction_data['id']}")
+        logger.info(f"Stored prediction: {prediction_data.get('id', 'unknown')}")
     except Exception as e:
         logger.error(f"Error storing prediction: {e}")
 
