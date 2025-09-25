@@ -217,7 +217,7 @@ class BitcoinPredictionService:
             df['macd'] = ta.trend.macd_diff(df['Close'])
             df['bollinger_upper'] = ta.volatility.bollinger_hband(df['Close'])
             df['bollinger_lower'] = ta.volatility.bollinger_lband(df['Close'])
-            df['volume_sma'] = ta.volume.volume_sma(df['Close'], df['Volume'], window=20)
+            df['volume_sma'] = df['Volume'].rolling(window=20).mean()
             
             # Price-based features
             df['price_change'] = df['Close'].pct_change()
